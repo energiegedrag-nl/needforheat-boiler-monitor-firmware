@@ -22,7 +22,3 @@ Items that touch several repositories are written out in full in one *lead* repo
 - [ ] → Fix links and errors in device manuals — see [needforheat-manuals](https://github.com/energiegedrag-nl/needforheat-manuals/blob/prd/TODO.md#manlinks)
 - [ ] → BoilerBASE electronics — see [needforheat-boiler-monitor-hardware](https://github.com/energiegedrag-nl/needforheat-boiler-monitor-hardware/blob/main/TODO.md#bmpcb)
 - [ ] → Other boiler protocols — see [needforheat-boiler-monitor-hardware](https://github.com/energiegedrag-nl/needforheat-boiler-monitor-hardware/blob/main/TODO.md#protocols)
-
-## Recently done
-
-- [x] Firmware builds again in CI: include case `openTherm.h` (the OpenTherm code was never missing), Python 3.10 and current actions, updated TLS roots (#1)
