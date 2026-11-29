@@ -16,7 +16,7 @@ For the associated hardware design files for the Twomes boiler BASE and enclosur
 * [Credits](#credits)
 
 ## General info
-The Twomes Presence Detector primarily serves as an example and template repository how to create firmware that uses the [twomes-generic-esp-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware) library. Nevertheless, it can be used in  measurement campaigns that require occupancy detection using Bluetooth name requests.
+The NeedForHeat boiler monitor reads boiler data from the OpenTherm connection between thermostat and boiler (via an OpenTherm splitter) and the temperatures of the hydronic supply and return pipes (DS18B20), using the [generic firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware) library.
 
 ## Measurements
 
@@ -50,16 +50,10 @@ This example was tested on:
 - [M5Stack CoreInk](https://github.com/m5stack/M5-CoreInk)
 
 ## Features
-The example features all generic firmware tasks.
-
 Ready:
-* awesome feature 1;
-* awesome feature 2;
-* awesome feature 3.
+* Measure and upload the OpenTherm and pipe temperature properties in the [table above](#measurements), next to the generic firmware tasks.
 
-To-do:
-* wow improvement to be done 1;
-* wow improvement to be done 2.
+To-do: see [TODO.md](TODO.md).
 
 ## Status
 Project is: _in progress_
