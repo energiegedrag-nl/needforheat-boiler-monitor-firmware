@@ -18,7 +18,7 @@ extern OpenTherm sOT;
 #define BOOT_STARTUP_INTERVAL_TXT "Wating 10 seconds before next measurement data series is started"
 
 #define OPENTHERM_MONITOR_VERSION "V1.0.0"
-static const char *TAG = "Twomes ESP32 OpenTherm Monitor main";
+static const char *TAG = "NeedForHeat ESP32 OpenTherm Monitor main";
 
 extern char variable_upload_payload_template[];
 

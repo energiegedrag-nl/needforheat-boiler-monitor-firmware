@@ -17,7 +17,7 @@ Items that touch several repositories are written out in full in one *lead* repo
 ## Later: features and ideas
 
 - [ ] <a id="bmfw"></a>**Boiler monitor firmware backlog.** Aggregate several sensor values into one measurement (write a spec first); read on/off status through the OpenTherm splitter; detect wire functions with the new 4-wire splitter; investigate odd setpoints seen with some boiler/thermostat combinations; update the README and credit the DS18B20 library. Also affects: needforheat-boiler-monitor-hardware.
-- [ ] → Finish the rename from Twomes to NeedForHeat — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#rename)
+- [ ] → Finish the rename from Twomes to NeedForHeat (NFH) — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#rename)
 - [ ] → CONTRIBUTING.md with the branching workflow — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#contrib)
 - [ ] → Fix links and errors in device manuals — see [needforheat-manuals](https://github.com/energiegedrag-nl/needforheat-manuals/blob/prd/TODO.md#manlinks)
 - [ ] → BoilerBASE electronics — see [needforheat-boiler-monitor-hardware](https://github.com/energiegedrag-nl/needforheat-boiler-monitor-hardware/blob/main/TODO.md#bmpcb)
