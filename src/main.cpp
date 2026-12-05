@@ -8,7 +8,7 @@
 #include <measurements.hpp>
 #include <secure_upload.hpp> 
 
-constexpr const char *DEVICE_TYPE_NAME = "twomes-boiler-base-firmware";
+constexpr const char *DEVICE_TYPE_NAME = "nfh-boiler-base-firmware";
 
 #include <stdio.h>
 #include "string.h"
