@@ -69,7 +69,7 @@ This software is a collaborative effort of:
  
 Product owners:
 * Marco Winkelman · [@MarcoW71](https://github.com/MarcoW71)
-* Henri ter Hofte · [@henriterhofte](https://github.com/henriterhofte) · Twitter [@HeNRGi](https://twitter.com/HeNRGi)
+* Henri ter Hofte · [@henriterhofte](https://github.com/henriterhofte) · Bluesky [@henrgi.terhofte.net](https://bsky.app/profile/henrgi.terhofte.net)
 
 We use and gratefully acknowlegde the efforts of the makers of the following source code and libraries:
 * [OpenTherm Arduino/ESP8266 Library](https://github.com/ihormelnyk/opentherm_library/), by Ihor Melnyk, licensed under [MIT License](https://github.com/ihormelnyk/opentherm_library/blob/master/LICENSE)
