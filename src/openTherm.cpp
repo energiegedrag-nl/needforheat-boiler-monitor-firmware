@@ -2,7 +2,7 @@
 #include <bitset>         // std::bitset
 
 static xQueueHandle opentherm_gpio_evt_queue = NULL;
-static const char *TAG = "Twomes OpenTherm Library ESP32";
+static const char *TAG = "NeedForHeat OpenTherm Library ESP32";
 
 //Gpio ISR handler for OpenTherm library: 
 static void IRAM_ATTR opentherm_gpio_isr_handler(void *arg) {

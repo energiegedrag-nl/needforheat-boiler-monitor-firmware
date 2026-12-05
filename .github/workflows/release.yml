@@ -20,7 +20,7 @@ jobs:
           - ESP32DEV
           - M5STACK_COREINK
 
-        # Twomes server environments to build for.
+        # NeedForHeat server environments to build for.
         twomes_server_env:
           - TEST_SERVER
           - PRODUCTION_SERVER
