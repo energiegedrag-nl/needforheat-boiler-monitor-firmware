@@ -18,14 +18,13 @@
 #include <esp_system.h>
 
 
-#define noInterrupts() portMUX_TYPE mux = portMUX_INITIALIZER_UNLOCKED;taskENTER_CRITICAL(&mux)
-#define interrupts() taskEXIT_CRITICAL(&mux)
+#define noInterrupts() portMUX_TYPE mux = portMUX_INITIALIZER_UNLOCKED;portENTER_CRITICAL(&mux)
+#define interrupts() portEXIT_CRITICAL(&mux)
 
 #define DEVICE_DISCONNECTED_C -127
 #define DEVICE_DISCONNECTED_F -196.6
 #define DEVICE_DISCONNECTED_RAW -7040
 #define constrain(amt,low,high) ((amt)<(low)?(low):((amt)>(high)?(high):(amt)))
-#define pgm_read_byte(addr)   (*(const unsigned char *)(addr))
 
 typedef uint8_t DeviceAddress[8];
 typedef uint8_t ScratchPad[9];

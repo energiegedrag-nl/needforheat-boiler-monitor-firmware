@@ -16,7 +16,8 @@ extern "C" {
 #include <freertos/task.h>
 #include <freertos/event_groups.h>
 #include <freertos/queue.h>
-#include <esp_task_wdt.h>
+#include <esp_rom_sys.h>
+#include <esp_timer.h>
 #include "driver/gpio.h"
 #include <esp_log.h>
 

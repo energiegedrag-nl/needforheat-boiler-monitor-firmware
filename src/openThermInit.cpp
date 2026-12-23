@@ -1,7 +1,6 @@
 #include <string>
 #include <stdlib.h>
 #include "openTherm.h"
-#include "driver/timer.h"
 #include <cmath>
 //#include "../lib/generic_esp_32.h" //Huub: copied from twomes-opentherm-monitor-firmware
 //#include "generic_esp_32.h" //Huub: copied from twomes-opentherm-monitor-firmware
@@ -56,60 +55,21 @@ void ICACHE_RAM_ATTR sHandleInterrupt(void *) {
     sOT.handleInterrupt(NULL);
 }
 
-bool IRAM_ATTR timer_group_isr_callback(void *args) {
-    BaseType_t high_task_awoken = pdFALSE;
-    // example_timer_info_t *info = (example_timer_info_t *) args;
-
-    // uint64_t timer_counter_value = timer_group_get_counter_value_in_isr(info->timer_group, info->timer_idx);
-
-    /* Prepare basic event data that will be then sent back to task */
-    // example_timer_event_t evt = {
-    //     .info.timer_group = info->timer_group,
-    //     .info.timer_idx = info->timer_idx,
-    //     .info.auto_reload = info->auto_reload,
-    //     .info.alarm_interval = info->alarm_interval,
-    //     .timer_counter_value = timer_counter_value
-    // };
-
-    // if (!info->auto_reload) {
-    //     timer_counter_value += info->alarm_interval * TIMER_SCALE;
-    //     timer_group_set_alarm_value_in_isr(info->timer_group, info->timer_idx, timer_counter_value);
-    // }
-
-    /* Now just send the event data back to the main program task */
-    // xQueueSendFromISR(s_timer_queue, &evt, &high_task_awoken);
-
+/** Every second: count the seconds since the last measurements. */
+static void count_seconds(void *) {
     regular_timer_count++;
     boiler_timer_count++;
     room_temp_timer_count++;
     upload_timer_count++;
-    return high_task_awoken == pdTRUE; // return whether we need to yield at the end of ISR
 }
 
-//int timer_interval in microseconds
-void initialize_opentherm_timer(timer_group_t group, timer_idx_t timer, bool auto_reload, int timer_interval) {
-    /* Select and initialize basic parameters of the timer */
-    timer_config_t config = {
-        .alarm_en = TIMER_ALARM_EN,
-        .counter_en = TIMER_PAUSE,
-        .intr_type = TIMER_INTR_LEVEL,
-        .counter_dir = TIMER_COUNT_UP,
-        .auto_reload = (timer_autoreload_t)auto_reload,
-        .divider = TIMER_DIVIDER }; // default clock source is APB
-
-    timer_init(group, timer, &config);
-
-    timer_set_alarm_value(group, timer, timer_interval);
-    timer_enable_intr(group, timer);
-
-    // example_timer_info_t *timer_info = calloc(1, sizeof(example_timer_info_t));
-    // timer_info->timer_group = group;
-    // timer_info->timer_idx = timer;
-    // timer_info->auto_reload = auto_reload;
-    // timer_info->alarm_interval = timer_interval_sec;
-    timer_isr_callback_add(group, timer, timer_group_isr_callback, NULL, 0);
-
-    timer_start(group, timer);
+static void start_opentherm_timer() {
+    esp_timer_create_args_t args = {};
+    args.callback = count_seconds;
+    args.name = "opentherm seconds";
+    esp_timer_handle_t timer = nullptr;
+    ESP_ERROR_CHECK(esp_timer_create(&args, &timer));
+    ESP_ERROR_CHECK(esp_timer_start_periodic(timer, 1000000)); // us
 }
 
 void processRequest(unsigned long request, OpenThermResponseStatus status) {
@@ -294,7 +254,7 @@ void processSendRequest(char data[9]) {
 void intialize_button_and_led_gpio() {
     ESP_LOGD(TAG, "starting intialize_button_and_led_gpio();");
 
-    gpio_config_t io_conf;
+    gpio_config_t io_conf = {};
     //CONFIGURE OUTPUTS:
     io_conf.intr_type = GPIO_INTR_DISABLE;
     io_conf.mode = GPIO_MODE_OUTPUT;
@@ -324,8 +284,8 @@ void begin_opentherm() {
     ESP_LOGD(TAG, "sOT.begin(sHandleInterrupt, processSlaveRequest);");
     sOT.begin(sHandleInterrupt, processRequest);
 
-    ESP_LOGD(TAG, "calling initialize_opentherm_timer()");
-    initialize_opentherm_timer(TIMER_GROUP_0, TIMER_0, true, 1000000);
+    ESP_LOGD(TAG, "calling start_opentherm_timer()");
+    start_opentherm_timer();
 
     ESP_LOGD(TAG, "starting main OpenTherm processing loop");
 

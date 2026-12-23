@@ -15,8 +15,12 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "driver/gpio.h"
-#include "esp32/rom/ets_sys.h"
+#include "esp_rom_gpio.h"
+#include "esp_rom_sys.h"
+#include "esp_timer.h"
 #include "ds18b20-single.h"
+
+#define pgm_read_byte(addr)   (*(const unsigned char *)(addr))
 
 // OneWire commands
 #define GETTEMP			0x44  // Tells device to take a temperature reading and put it on the scratchpad
@@ -63,17 +67,17 @@ void ds18b20_write(char bit){
 		gpio_set_direction(DS_GPIO, GPIO_MODE_OUTPUT);
 		noInterrupts();
 		gpio_set_level(DS_GPIO,0);
-		ets_delay_us(6);
+		esp_rom_delay_us(6);
 		gpio_set_direction(DS_GPIO, GPIO_MODE_INPUT);	// release bus
-		ets_delay_us(64);
+		esp_rom_delay_us(64);
 		interrupts();
 	} else {
 		gpio_set_direction(DS_GPIO, GPIO_MODE_OUTPUT);
 		noInterrupts();
 		gpio_set_level(DS_GPIO,0);
-		ets_delay_us(60);
+		esp_rom_delay_us(60);
 		gpio_set_direction(DS_GPIO, GPIO_MODE_INPUT);	// release bus
-		ets_delay_us(10);
+		esp_rom_delay_us(10);
 		interrupts();
 	}
 }
@@ -84,11 +88,11 @@ unsigned char ds18b20_read(void){
 	gpio_set_direction(DS_GPIO, GPIO_MODE_OUTPUT);
 	noInterrupts();
 	gpio_set_level(DS_GPIO, 0);
-	ets_delay_us(6);
+	esp_rom_delay_us(6);
 	gpio_set_direction(DS_GPIO, GPIO_MODE_INPUT);
-	ets_delay_us(9);
+	esp_rom_delay_us(9);
 	value = gpio_get_level(DS_GPIO);
-	ets_delay_us(55);
+	esp_rom_delay_us(55);
 	interrupts();
 	return (value);
 }
@@ -101,7 +105,7 @@ void ds18b20_write_byte(char data){
     x &= 0x01;
     ds18b20_write(x);
   }
-  ets_delay_us(100);
+  esp_rom_delay_us(100);
 }
 // Reads one byte from bus
 unsigned char ds18b20_read_byte(void){
@@ -110,7 +114,7 @@ unsigned char ds18b20_read_byte(void){
   for (i=0;i<8;i++)
   {
     if(ds18b20_read()) data|=0x01<<i;
-    ets_delay_us(15);
+    esp_rom_delay_us(15);
   }
   return(data);
 }
@@ -120,12 +124,12 @@ unsigned char ds18b20_reset(void){
 	gpio_set_direction(DS_GPIO, GPIO_MODE_OUTPUT);
 	noInterrupts();
 	gpio_set_level(DS_GPIO, 0);
-	ets_delay_us(480);
+	esp_rom_delay_us(480);
 	gpio_set_level(DS_GPIO, 1);
 	gpio_set_direction(DS_GPIO, GPIO_MODE_INPUT);
-	ets_delay_us(70);
+	esp_rom_delay_us(70);
 	presence = (gpio_get_level(DS_GPIO) == 0);
-	ets_delay_us(410);
+	esp_rom_delay_us(410);
 	interrupts();
 	return presence;
 }
@@ -298,7 +302,7 @@ float ds18b20_get_temp(void) {
       {
         ds18b20_send_byte(0xCC);
         ds18b20_send_byte(0x44);
-        vTaskDelay(750 / portTICK_RATE_MS);
+        vTaskDelay(750 / portTICK_PERIOD_MS);
         check=ds18b20_RST_PULSE();
         ds18b20_send_byte(0xCC);
         ds18b20_send_byte(0xBE);
@@ -317,7 +321,7 @@ float ds18b20_get_temp(void) {
 
 void ds18b20_init(int GPIO) {
 	DS_GPIO = GPIO;
-	gpio_pad_select_gpio(DS_GPIO);
+	esp_rom_gpio_pad_select_gpio(DS_GPIO);
 	init = 1;
 }
 

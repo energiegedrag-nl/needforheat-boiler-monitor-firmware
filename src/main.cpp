@@ -48,6 +48,18 @@ void getTemperatureSensors(void *taskInfo )
     vTaskDelay(2000.0 / portTICK_PERIOD_MS);
 }
 
+#ifdef M5STACK_COREINK
+/**
+ * The generic firmware switches a CoreInk off between rounds. The OpenTherm messages between thermostat and boiler come
+ * all the time, so this device (on USB power) stays on and waits for the next round.
+ */
+static bool StayOn(time_t nextRound)
+{
+    const time_t wait_s = nextRound - time(nullptr);
+    return wait_s > 0 && Scheduler::DelayOrRunNow(pdMS_TO_TICKS(wait_s * 1000));
+}
+#endif
+
 unsigned int fiveMinuteCounter = 0;
 extern "C" void app_main(void)
 {
@@ -64,6 +76,10 @@ extern "C" void app_main(void)
             nullptr, 
             2, 
             Scheduler::Interval::MINUTES_5);
+
+#ifdef M5STACK_COREINK
+    Scheduler::SetBeforePowerOff(StayOn);
+#endif
 
     Scheduler::Start();
 
