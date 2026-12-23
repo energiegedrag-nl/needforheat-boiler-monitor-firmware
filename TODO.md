@@ -10,7 +10,8 @@ Items that touch several repositories are written out in full in one *lead* repo
 
 ## Soon: robustness and correctness
 
-- [ ] → Move to the v3 line (ESP-IDF 6) — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#idf6)
+- [ ] <a id="bmtest"></a>**Test on a device.** The firmware builds with ESP-IDF 6 and the current generic firmware, but that version has not run on hardware yet. Check first whether the OpenTherm pins can work on a CoreInk with the current generic firmware: G18 and G23 are also the clock and data of the e-ink display, G34 is its MISO, and G21 is the I²C data line of the real-time clock.
+- [ ] <a id="bmbugs"></a>**Errors in the OpenTherm code**, found while moving to ESP-IDF 6 (23-12-2026) and not changed there: the main loop handles messages only once per 5 minutes, although `sOT.process()` has to run continuously; `std::stof` on an empty value stops the program when only one of a pair of temperatures arrived; values that were not received are sent as -1; the buffers for 10 messages have no bounds check; the code sends `dwh__bool` where the README says `dhw__bool`.
 - [ ] → Let generic and device-specific code share buttons — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#buttons)
 - [ ] → Use the ESP-IDF certificate bundle — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#crtbundle)
 

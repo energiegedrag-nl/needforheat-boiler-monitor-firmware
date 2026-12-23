@@ -1,7 +1,7 @@
 #include "openTherm.h"
 #include <bitset>         // std::bitset
 
-static xQueueHandle opentherm_gpio_evt_queue = NULL;
+static QueueHandle_t opentherm_gpio_evt_queue = NULL;
 static const char *TAG = "NeedForHeat OpenTherm Library ESP32";
 
 //Gpio ISR handler for OpenTherm library: 
@@ -33,7 +33,7 @@ void openthermInterruptHandler(void *args) {
 void intialize_opentherm_gpio() {
     ESP_LOGD(TAG, "starting initialize_opentherm_gpio();");
 
-    gpio_config_t io_conf;
+    gpio_config_t io_conf = {};
     //CONFIGURE OUTPUTS:
     io_conf.intr_type = GPIO_INTR_DISABLE;
     io_conf.mode = GPIO_MODE_OUTPUT;
@@ -147,7 +147,7 @@ void OpenTherm::sendBit(bool high) {
 	//delayMicroseconds(500);
 
 	//ESP-IDF code:
-	ets_delay_us(500);
+	esp_rom_delay_us(500);
 
 	if (high)
 		setIdleState();
@@ -158,7 +158,7 @@ void OpenTherm::sendBit(bool high) {
 	//delayMicroseconds(500);
 
 	//ESP-IDF code:
-	ets_delay_us(500);
+	esp_rom_delay_us(500);
 }
 
 bool OpenTherm::sendRequestAync(unsigned long request) {
@@ -232,7 +232,6 @@ OpenThermResponseStatus OpenTherm::getLastResponseStatus() {
 }
 
 void ICACHE_RAM_ATTR OpenTherm::handleInterrupt(void *) {
-	esp_task_wdt_reset(); //added by Kevin for ESP-IDF code
 	if (isReady()) {
 		if (isSlave && readState() == HIGH) {
 			status = OpenThermStatus::RESPONSE_WAITING;

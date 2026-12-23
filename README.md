@@ -56,7 +56,7 @@ Ready:
 To-do: see [TODO.md](TODO.md).
 
 ## Status
-Project is: _in progress_
+Project is: _in progress_. The current version builds with ESP-IDF 6 and the current generic firmware, but has not been tested on a device yet (see [TODO.md](TODO.md#bmtest)). A device with an older version needs one flash over USB, because the partition layout changed; it has to be paired again after that.
 
 ## License
 This software is available under the [Apache 2.0 license](./LICENSE), Copyright 2022 [Research group Energy Transition, Windesheim University of Applied Sciences](https://windesheim.nl/energietransitie) 

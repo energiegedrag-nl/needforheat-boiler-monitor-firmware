@@ -3,6 +3,7 @@
 
 #include "openTherm.h"
 #include <stdio.h>
+#include <string>
 #include "string.h"
 
 const int mInPin = MASTER_IN_PIN_GPIO;  
@@ -48,8 +49,6 @@ extern int room_temp_count;
 
 #define REGULAR_MEASUREMENT_MAX OPENTHERM_UPLOAD_INTERVAL / REGULAR_MEASUREMENT_INTERVAL
 extern int regular_measurement_count;
-
-#define TIMER_DIVIDER 80
 
 // in-memory buffers for interpreted values
 // int ch_mode_data[REGULAR_MEASUREMENT_MAX];                                 // Central heating mode (ON/OFF)
@@ -108,13 +107,6 @@ extern int upload_timer_count;
 extern int buffered_cycles_count;
 
 // char *storage_template = (char *)"OpenTherm-%d";
-
-typedef struct {
-    int timer_group;
-    int timer_idx;
-    int alarm_interval;
-    bool auto_reload;
-} seconds_timer_info_t;
 
 void ICACHE_RAM_ATTR mHandleInterrupt(void *);
 void ICACHE_RAM_ATTR sHandleInterrupt(void *);
