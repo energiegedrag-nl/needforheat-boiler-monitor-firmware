@@ -17,7 +17,10 @@
 #include "driver/gpio.h"
 #include "esp_rom_gpio.h"
 #include "esp_rom_sys.h"
+#include "esp_timer.h"
 #include "ds18b20-single.h"
+
+#define pgm_read_byte(addr)   (*(const unsigned char *)(addr))
 
 // OneWire commands
 #define GETTEMP			0x44  // Tells device to take a temperature reading and put it on the scratchpad
