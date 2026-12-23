@@ -274,7 +274,7 @@ void ICACHE_RAM_ATTR OpenTherm::handleInterrupt(void *) {
 			if (responseBitIndex < 32) {
 				response = (response << 1) | !readState();
 				responseTimestamp = newTs;
-				responseBitIndex++;
+				responseBitIndex = responseBitIndex + 1; // volatile: ++ is deprecated in C++20
 	//			ESP_LOGD(TAG, "RESPONSE_RECEIVING: %lX", response);
 			}
 			else { //stop bit
